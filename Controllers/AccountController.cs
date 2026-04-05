@@ -119,7 +119,7 @@ namespace SistemaVendas.Controllers
                 _context.UsuarioLojas.Add(usuarioLoja);
                 _context.SaveChanges();
             }
-
+            // teste
         
             if (tipo == "cliente")
             {
