@@ -1,0 +1,60 @@
+@model List<SistemaVendas.Models.Produto>
+@{
+    Layout = "_layoutCliente";
+    ViewData["Title"] = "Carrinho";
+}
+
+<h3>Meu Carrinho</h3>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Sucesso"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        Seu carrinho está vazio.
+    </div>
+}
+else
+{
+    decimal total = 0;
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Preço</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+
+        @foreach (var p in Model)
+        {
+            total += p.Preco;
+
+            <tr>
+                <td>@p.Nome</td>
+                <td>R$ @p.Preco.ToString("C")</td>
+                <td>
+                    <a class="btn btn-danger btn-sm"
+                       href="/Carrinho/Remover/@p.Id">
+                        Remover
+                    </a>
+                </td>
+            </tr>
+        }
+
+        </tbody>
+    </table>
+
+    <h4>Total: R$ @total.ToString("C")</h4>
+
+    <a class="btn btn-success" href="/Carrinho/Finalizar">
+        Finalizar Compra
+    </a>
+}

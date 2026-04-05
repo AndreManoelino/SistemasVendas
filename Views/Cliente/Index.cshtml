@@ -1,0 +1,76 @@
+@{
+    Layout = "_layoutCliente";
+    ViewData["Title"] = "Área do Cliente";
+}
+
+<h5 class="mb-4">Bem-vindo</h5>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <b>Histórico</b>
+            <small>Visualize suas compras</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <b>Pedidos</b>
+            <small>Acompanhe seus pedidos</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <b>Suporte</b>
+            <small>Fale com a loja</small>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL LOJAS -->
+<div class="modal fade" id="modalLojas">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Escolha uma loja</h5>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    @foreach (var loja in ViewBag.Lojas)
+                    {
+                        <div class="col-md-4 mb-3">
+                            <div class="card p-3"
+                                 style="cursor:pointer"
+                                 onclick="selecionarLoja(@loja.Id)">
+                                <h6>@loja.Nome</h6>
+                                <small>Clique para entrar</small>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function selecionarLoja(id) {
+        window.location.href = '/Cliente/SelecionarLoja/' + id;
+    }
+
+    window.onload = function () {
+
+        var lojaSelecionada = '@(ViewBag.LojaSelecionada ?? "")';
+
+        console.log("Loja selecionada:", lojaSelecionada);
+
+        if (lojaSelecionada.trim() === "") {
+            var modal = new bootstrap.Modal(document.getElementById('modalLojas'));
+            modal.show();
+        }
+    }
+</script>

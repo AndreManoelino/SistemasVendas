@@ -1,0 +1,43 @@
+@{
+    Layout = "_layoutAdmin";
+    ViewData["Title"] = "Administrativo";
+}
+
+<h5 class="mb-4">Resumo do Sistema</h5>
+
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-white">
+            <div class="card-title">Vendas</div>
+            <div class="card-text">Total do mês</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-white">
+            <div class="card-title">Clientes</div>
+            <div class="card-text">Cadastrados</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-white">
+            <div class="card-title">Produtos</div>
+            <div class="card-text">Em estoque</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+
+            <div class="card-title fw-bold">Pedidos</div>
+            <a asp-controller="AdminPedidos" asp-action="Index" 
+            class="btn btn-primary mt-2">
+                Acessar
+            </a>
+
+        </div>
+    </div>
+
+</div>

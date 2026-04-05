@@ -1,0 +1,88 @@
+@model List<SistemaVendas.Models.Pedido>
+
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Pedidos";
+}
+
+<h3>Pedidos</h3>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Telefone</th>
+            <th>Data</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+
+            <td>@p.Usuario.Nome</td>
+            <td>@p.Usuario.Telefone</td>
+
+            <td>@p.Data.ToString("dd/MM/yyyy HH:mm")</td>
+
+            <td>R$ @p.Total.ToString("F2")</td>
+
+            <td>
+                @if (p.Status == "Pendente")
+                {
+                    <span class="badge bg-warning text-dark">Pendente</span>
+                }
+                else if (p.Status == "Preparando")
+                {
+                    <span class="badge bg-primary">Preparando</span>
+                }
+                else if (p.Status == "Enviado")
+                {
+                    <span class="badge bg-info text-dark">Enviado</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">Finalizado</span>
+                }
+            </td>
+
+            <td>
+                <a class="btn btn-sm btn-primary"
+                   href="/AdminPedidos/AtualizarStatus/@p.Id?status=Preparando">
+                   Preparar
+                </a>
+
+                <a class="btn btn-sm btn-info"
+                   href="/AdminPedidos/AtualizarStatus/@p.Id?status=Enviado">
+                   Enviar
+                </a>
+
+                <a class="btn btn-sm btn-success"
+                   href="/AdminPedidos/AtualizarStatus/@p.Id?status=Finalizado">
+                   Finalizar
+                </a>
+                <a class="btn btn-sm btn-dark"
+                    href="/AdminPedidos/Detalhes/@p.Id">
+                    Ver  
+                </a>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <a href="javascript:history.back()" class="btn btn-outline-light">
+                        ← Voltar
+                    </a>
+                    <div></div>
+
+                </div>
+
+                
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

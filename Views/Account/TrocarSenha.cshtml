@@ -1,0 +1,25 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trocar Senha</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body class="d-flex justify-content-center align-items-center" style="height:100vh; background:#222;">
+
+<div class="bg-white p-4 rounded" style="width:400px;">
+    <h4 class="text-center mb-3">Trocar Senha</h4>
+
+    <form method="post" action="/Account/TrocarSenha">
+        <input name="novaSenha" type="password" class="form-control mb-3" placeholder="Nova senha" required />
+
+        <button class="btn btn-success w-100">Atualizar</button>
+    </form>
+</div>
+
+</body>
+</html>

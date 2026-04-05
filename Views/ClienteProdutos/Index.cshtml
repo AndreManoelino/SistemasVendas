@@ -1,0 +1,19 @@
+@model List<SistemaVendas.Models.Categoria>
+@{
+    Layout = "_layoutCliente";
+    ViewData["Title"] = "Categorias";
+}
+
+<h4>Categorias</h4>
+
+<div class="row">
+@foreach (var c in Model)
+{
+    <div class="col-md-3 mb-3">
+        <div class="card p-3" style="cursor:pointer"
+             onclick="window.location='/Cliente/Produtos/Categoria/@c.Id'">
+            <b>@c.Nome</b>
+        </div>
+    </div>
+}
+</div>

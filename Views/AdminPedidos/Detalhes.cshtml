@@ -1,0 +1,51 @@
+@model SistemaVendas.Models.Pedido
+
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Detalhes do Pedido";
+}
+
+<h3>Pedido #@Model.Id</h3>
+
+<div class="card p-3 mb-3">
+    <h5>Cliente</h5>
+    <p><b>Nome:</b> @Model.Usuario.Nome</p>
+    <p><b>Telefone:</b> @Model.Usuario.Telefone</p>
+    <p><b>Email:</b> @Model.Usuario.Email</p>
+</div>
+
+<div class="card p-3 mb-3">
+    <h5>Informações do Pedido</h5>
+    <p><b>Data:</b> @Model.Data.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><b>Status:</b> @Model.Status</p>
+    <p><b>Total:</b> R$ @Model.Total.ToString("C")</p>
+</div>
+
+<div class="card p-3">
+    <h5>Itens do Pedido</h5>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Preço</th>
+                <th>Quantidade</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var item in Model.Itens)
+        {
+            <tr>
+                <td>@item.NomeProduto</td>
+                <td>R$ @item.Preco.ToString("F2")</td>
+                <td>@item.Quantidade</td>
+                <td>R$ @(item.Preco * item.Quantidade)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<a href="/AdminPedidos" class="btn btn-secondary mt-3">Voltar</a>

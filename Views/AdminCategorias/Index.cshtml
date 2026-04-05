@@ -1,0 +1,56 @@
+@model List<SistemaVendas.Models.Categoria>
+
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Categorias";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h5>Minhas Categorias</h5>
+    <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#modalCategoria">
+        + Nova Categoria
+    </button>
+</div>
+
+<div class="row">
+    @if (Model.Count == 0)
+    {
+        <p>Nenhuma categoria cadastrada</p>
+    }
+    else
+    {
+        foreach (var cat in Model)
+        {
+            <div class="col-md-3 mb-3">
+                <div class="card p-3">
+                    <strong>@cat.Nome</strong>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalCategoria">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form method="post" action="/AdminCategorias/Criar">
+                <div class="modal-header">
+                    <h5>Nova Categoria</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input name="nome" class="form-control" placeholder="Nome da categoria" required />
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-dark">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

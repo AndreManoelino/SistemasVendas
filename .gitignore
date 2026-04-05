@@ -1,0 +1,22 @@
+# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Arquivos sensíveis
+appsettings.json
+appsettings.Development.json
+
+# Node (se usar frontend)
+node_modules/
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,34 @@
+@model SistemaVendas.Models.Produto
+
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Editar Produto";
+}
+
+<h4>Editar Produto</h4>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <input asp-for="Nome" class="form-control mb-2" />
+
+    <textarea asp-for="Descricao" class="form-control mb-2"></textarea>
+
+    <input asp-for="Preco" class="form-control mb-2" />
+
+    <input asp-for="Quantidade" class="form-control mb-2" />
+
+    <select asp-for="CategoriaId" class="form-control mb-2">
+        @foreach (var cat in ViewBag.Categorias)
+        {
+            <option value="@cat.Id">@cat.Nome</option>
+        }
+    </select>
+
+    <button class="btn btn-primary">Salvar</button>
+    <button type="button" class="btn btn-secondary" onclick="window.location='/AdminProdutos'">
+        Cancelar
+    </button>
+
+</form>

@@ -1,0 +1,30 @@
+@model List<SistemaVendas.Models.Pedido>
+
+@{
+    Layout = "_layoutCliente";
+    ViewData["Title"] = "Meus Pedidos";
+}
+
+<h3>Meus Pedidos</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Data</th>
+            <th>Total</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.Data.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>R$ @p.Total.ToString("F2")</td>
+            <td>@p.Status</td>
+        </tr>
+    }
+    </tbody>
+</table>
