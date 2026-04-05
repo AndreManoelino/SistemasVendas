@@ -62,7 +62,7 @@
 
 </div>
 
-<!-- MODAL ESCOLHA -->
+
 <div class="modal fade" id="modalEscolha">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content text-center p-4">
@@ -81,7 +81,7 @@
     </div>
 </div>
 
-<!-- MODAL CADASTRO -->
+>
 <div class="modal fade" id="modalCadastro">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -130,11 +130,11 @@
 <script>
     function abrirCadastro(tipo) {
 
-        // Fecha modal escolha
+  
         var escolhaModal = bootstrap.Modal.getInstance(document.getElementById('modalEscolha'));
         escolhaModal.hide();
 
-        // Define tipo
+   
         document.getElementById("tipo").value = tipo;
 
         let campoLoja = document.getElementById("campoLoja");
